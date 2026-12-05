@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bookstore | User Accounts</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header><h1>Bookstore System</h1><p>User accounts and access control</p></header>
+<main>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="guest" class="columns" aria-label="Account access">
+        <article>
+            <h2>Log in</h2>
+            <form id="login-form">
+                <label for="login-email">Email</label>
+                <input id="login-email" name="email" type="email" autocomplete="username" required>
+                <label for="login-password">Password</label>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                <button type="submit">Log in</button>
+            </form>
+        </article>
+        <article>
+            <h2>Create a customer account</h2>
+            <form id="register-form">
+                <label for="register-name">Full name</label>
+                <input id="register-name" name="name" maxlength="100" autocomplete="name" required>
+                <label for="register-email">Email</label>
+                <input id="register-email" name="email" type="email" autocomplete="email" required>
+                <label for="register-password">Password</label>
+                <input id="register-password" name="password" type="password" minlength="12" autocomplete="new-password" aria-describedby="password-help" required>
+                <small id="password-help">At least 12 characters; maximum 72 UTF-8 bytes.</small>
+                <button type="submit">Register</button>
+            </form>
+        </article>
+    </section>
+    <section id="dashboard" hidden>
+        <div class="heading"><div><h2 id="welcome"></h2><p id="role"></p></div><button id="logout" type="button">Log out</button></div>
+        <article>
+            <h3>Available permissions</h3>
+            <p>These buttons test server-side access. Bookstore business features will be integrated separately.</p>
+            <div id="permissions" class="permissions"></div>
+        </article>
+        <article id="admin-panel" hidden>
+            <h3>Manage user roles</h3>
+            <p>Users must log in again after a role change. You cannot change your own role.</p>
+            <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead><tbody id="users"></tbody></table></div>
+        </article>
+        <article id="audit-panel" hidden>
+            <h3>Security audit log</h3>
+            <button type="button" id="load-audit">Load recent events</button>
+            <div class="table-wrap"><table><thead><tr><th>Date (UTC)</th><th>Event</th><th>Actor ID</th><th>Target ID</th></tr></thead><tbody id="audit"></tbody></table></div>
+        </article>
+    </section>
+</main>
+<footer>Bookstore project &middot; Account security module</footer>
+</body>
+</html>
