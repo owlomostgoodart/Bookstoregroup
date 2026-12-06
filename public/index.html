@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TASK-106 Debug Console — Accounting & Receipts</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    h1 { border-bottom: 2px solid #1e3a5f; padding-bottom: 0.4rem; color: #1e3a5f; }
+    .panel { border: 1px solid #d0d7de; border-radius: 6px; padding: 1rem; margin-bottom: 1.5rem; background: #f8fafc; }
+    .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.8rem; }
+    input, select, button { padding: 0.45rem 0.7rem; font-size: 0.95rem; }
+    button { background: #2c6ead; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #1e3a5f; }
+    table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 0.5rem; }
+    th, td { border: 1px solid #d0d7de; padding: 0.5rem; text-align: left; }
+    th { background: #1e3a5f; color: #fff; }
+    pre { background: #111827; color: #e5e7eb; padding: 0.8rem; border-radius: 4px; overflow-x: auto; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <h1>TASK-106 Debug Console: Revenue & Receipts</h1>
+
+  <!-- SECTION 1: REVENUE SUMMARY -->
+  <div class="panel">
+    <h2>1. Revenue Summary</h2>
+    <div class="controls">
+      <select id="period" onchange="toggleInputs()">
+        <option value="daily">Daily</option>
+        <option value="monthly">Monthly</option>
+      </select>
+      <span id="dailyInputs">
+        Start: <input type="date" id="startDate" />
+        End: <input type="date" id="endDate" />
+      </span>
+      <span id="monthlyInputs" style="display:none;">
+        Year: <input type="number" id="yearInput" value="2026" style="width:90px;" />
+      </span>
+      <button onclick="fetchSummary()">Run Summary</button>
+    </div>
+    <table id="summaryTable">
+      <thead><tr><th>Period</th><th>Transactions</th><th>Total Revenue</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 2: RECEIPT SEARCH & DETAIL -->
+  <div class="panel">
+    <h2>2. Receipt Search & Itemized Lookup</h2>
+    <div class="controls">
+      Sale ID: <input type="number" id="searchSaleId" placeholder="e.g. 1" style="width:100px;" />
+      Date: <input type="date" id="searchDate" />
+      <button onclick="searchReceipts()">Search Receipts</button>
+    </div>
+    <table id="receiptsTable">
+      <thead><tr><th>Sale ID</th><th>Timestamp</th><th>Payment</th><th>Total</th><th>Action</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="receiptDetail" style="margin-top:1rem;"></div>
+  </div>
+
+  <!-- RAW JSON INSPECTOR -->
+  <div class="panel">
+    <h2>Raw API Response (Debug)</h2>
+    <pre id="rawJson">Click any button above to inspect API JSON output...</pre>
+  </div>
+
+  <script>
+    function toggleInputs() {
+      const isMonthly = document.getElementById('period').value === 'monthly';
+      document.getElementById('dailyInputs').style.display = isMonthly ? 'none' : 'inline';
+      document.getElementById('monthlyInputs').style.display = isMonthly ? 'inline' : 'none';
+    }
+
+    function showJson(data) {
+      document.getElementById('rawJson').textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function fetchSummary() {
+      const period = document.getElementById('period').value;
+      const params = new URLSearchParams({ period });
+      if (period === 'daily') {
+        const s = document.getElementById('startDate').value;
+        const e = document.getElementById('endDate').value;
+        if (s) params.append('start', s);
+        if (e) params.append('end', e);
+      } else {
+        params.append('year', document.getElementById('yearInput').value);
+      }
+
+      const res = await fetch(`/api/accounting/summary?${params}`);
+      const data = await res.json();
+      showJson(data);
+
+      const tbody = document.querySelector('#summaryTable tbody');
+      tbody.innerHTML = (data.results || []).map(r => `
+        <tr>
+          <td>${r.period_label}</td>
+          <td>${r.transaction_count}</td>
+          <td>$${Number(r.total_revenue).toFixed(2)}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="3">No records found</td></tr>';
+    }
+
+    async function searchReceipts() {
+      const params = new URLSearchParams();
+      const id = document.getElementById('searchSaleId').value;
+      const dt = document.getElementById('searchDate').value;
+      if (id) params.append('saleId', id);
+      if (dt) params.append('date', dt);
+
+      const res = await fetch(`/api/receipts?${params}`);
+      const rows = await res.json();
+      showJson(rows);
+
+      const tbody = document.querySelector('#receiptsTable tbody');
+      tbody.innerHTML = (rows || []).map(r => `
+        <tr>
+          <td>#${r.sale_id}</td>
+          <td>${new Date(r.sale_timestamp).toLocaleString()}</td>
+          <td>${r.payment_method}</td>
+          <td>$${Number(r.total_amount).toFixed(2)}</td>
+          <td><button onclick="viewReceipt(${r.sale_id})">View Items</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="5">No receipts found</td></tr>';
+    }
+
+    async function viewReceipt(saleId) {
+      const res = await fetch(`/api/receipts/${saleId}`);
+      const data = await res.json();
+      showJson(data);
+
+      if (data.error) return;
+      const itemsHtml = data.items.map(i => `
+        <tr>
+          <td>${i.title}</td>
+          <td>${i.isbn}</td>
+          <td>${i.quantity}</td>
+          <td>$${Number(i.unit_price).toFixed(2)}</td>
+          <td>$${Number(i.line_total).toFixed(2)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('receiptDetail').innerHTML = `
+        <h3>Receipt #${data.receipt.sale_id} (${data.receipt.payment_method})</h3>
+        <table>
+          <thead><tr><th>Book Title</th><th>ISBN</th><th>Qty</th><th>Unit Price</th><th>Line Total</th></tr></thead>
+          <tbody>${itemsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    // Auto-load initial data on page open
+    fetchSummary();
+    searchReceipts();
+  </script>
+</body>
+</html>
