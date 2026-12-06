@@ -1,3 +1,3 @@
 # Bookstoregroup
-
-The main branch is for the finished product when we are ready to integrate all of our tasks together
+Task 105 is to help create a way for revenue tracking 
+this is the snippet that was used to proof it, will have changes in the main project 
