@@ -1,3 +1,2 @@
-# Bookstoregroup
-
-The main branch is for the finished product when we are ready to integrate all of our tasks together
+# Task-106
+this is proof of concept for task 106 that allows the viewing of inventory and sales revenue 
