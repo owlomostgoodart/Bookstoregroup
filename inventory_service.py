@@ -1,7 +1,28 @@
 
 import sqlite3
 from typing import List, Dict, Optional, Any
+from repositories import ICustomerRepository, IOrderRepository
 
+class InventoryService:
+    """Business logic layer decoupled from the underlying database."""
+
+    def __init__(self, customer_repo: ICustomerRepository, order_repo: IOrderRepository):
+        self.customers = customer_repo
+        self.orders = order_repo
+
+    def register_customer_with_order(self, name: str, email: str, initial_amount: float) -> Dict[str, int]:
+        """Coordinates customer creation and initial order placement."""
+        customer_id = self.customers.add(name, email)
+        order_id = self.orders.add(customer_id, initial_amount)
+        return {"customer_id": customer_id, "order_id": order_id}
+
+    def get_customer_order_history(self, customer_id: int) -> Optional[Dict[str, Any]]:
+        """Combines customer profile with all linked orders."""
+        customer = self.customers.get_by_id(customer_id)
+        if not customer:
+            return None
+        customer["orders"] = self.orders.get_by_customer_id(customer_id)
+        return customer
 class InventoryService:
     """Baseline CRUD service for SQLite3 Customers and Orders tables."""
 
