@@ -1,0 +1,9 @@
+{
+  "name": "bookstore-wholesale",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wholesale purchase order schema and manufacturer profile endpoints",
+  "type": "commonjs",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": { "start": "node demo-server.js", "test": "node --test" }
+}
