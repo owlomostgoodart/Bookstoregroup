@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookstore | Browse books</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/storefront.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-inner"><a class="brand" href="/">Bookstore<span>.</span></a><nav aria-label="Main navigation"><a href="/" aria-current="page">Browse books</a></nav></div></header>
+  <main id="main" class="shell">
+    <section class="hero"><p class="eyebrow">THE ONLINE BOOKSTORE</p><h1>Find your next chapter.</h1><p>Explore the catalog, discover a new author, or find a favorite genre.</p></section>
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading"><h2 id="catalog-title">Browse the catalog</h2><span class="demo-label">Sample catalog</span></div>
+      <form id="filters" class="filters" role="search" aria-label="Search and filter books">
+        <div class="field search-field"><label for="search">Search books</label><input type="search" id="search" name="search" placeholder="Title, author, or genre"></div>
+        <div class="field"><label for="author">Author</label><select id="author" name="author"><option value="">All authors</option></select></div>
+        <div class="field"><label for="genre">Genre</label><select id="genre" name="genre"><option value="">All genres</option></select></div>
+        <button class="secondary" id="clear" type="button">Clear filters</button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite">Loading books…</p>
+      <div id="books" class="book-grid" aria-label="Catalog results"></div>
+      <div id="empty" class="empty" hidden><h3>No books found</h3><p>Try a different search or clear your filters.</p><button type="button" id="empty-clear" class="primary">Show all books</button></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell">Bookstore · Student project storefront · Sample catalog for demonstration</div></footer>
+</body>
+</html>

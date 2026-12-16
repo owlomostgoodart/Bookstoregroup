@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookstore | Book details</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/detail.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-inner"><a class="brand" href="/">Bookstore<span>.</span></a><nav aria-label="Main navigation"><a href="/">Browse books</a></nav></div></header>
+  <main id="main" class="shell detail-main">
+    <a id="back" class="back-link" href="/">← Back to catalog</a>
+    <p id="status" class="status" role="status">Loading book details…</p>
+    <article id="detail" class="detail" hidden></article>
+    <section id="missing" class="empty" hidden><h1 id="missing-title">Book not found</h1><p id="missing-message">This book is not available in the sample catalog.</p><a class="primary" href="/">Browse all books</a></section>
+  </main>
+  <footer class="site-footer"><div class="shell">Bookstore · Student project storefront · Sample catalog for demonstration</div></footer>
+</body>
+</html>
