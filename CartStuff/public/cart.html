@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookstore | Shopping cart</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/cart-page.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="/">Bookstore<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="/">Browse books</a><a class="cart-nav" href="/cart.html" aria-current="page">Cart (<span id="cart-count">0</span>)</a></nav>
+  </div></header>
+  <main id="main" class="shell cart-main">
+    <a class="back-link" href="/">← Continue shopping</a>
+    <h1>Your shopping cart</h1>
+    <p role="status" id="status" class="status">Loading your cart…</p>
+    <section id="empty-cart" class="empty" hidden><h2>Your cart is empty</h2><p>Browse the catalog and add a book to get started.</p><a class="primary" href="/">Browse books</a></section>
+    <div id="cart-layout" class="cart-layout" hidden>
+      <section class="cart-panel" aria-labelledby="items-title">
+        <h2 id="items-title">Your books</h2>
+        <div id="cart-items"></div>
+        <button class="secondary" id="clear-cart" type="button">Clear cart</button>
+      </section>
+      <section class="cart-panel checkout-panel" aria-labelledby="checkout-title">
+        <h2 id="checkout-title">Checkout</h2>
+        <div class="total-line"><span>Order total</span><strong id="total">$0.00</strong></div>
+        <p class="detail-note">Demo orders only. Use fictional customer details. No shipping fees, taxes or real payments are calculated.</p>
+        <form id="checkout-form">
+          <h3>Delivery information</h3>
+          <div class="field"><label for="name">Full name</label><input id="name" name="name" required maxlength="100" autocomplete="off"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required maxlength="254" autocomplete="off"></div>
+          <div class="field"><label for="address">Street address</label><input id="address" name="address" required maxlength="160" autocomplete="off"></div>
+          <div class="field"><label for="city">City</label><input id="city" name="city" required maxlength="100" autocomplete="off"></div>
+          <div class="address-row">
+            <div class="field"><label for="state">State (2 letters)</label><input id="state" name="state" required maxlength="2" pattern="[A-Za-z]{2}" autocomplete="off"></div>
+            <div class="field"><label for="zip">ZIP code</label><input id="zip" name="zip" required maxlength="10" pattern="[0-9]{5}(-[0-9]{4})?" autocomplete="off"></div>
+          </div>
+          <div class="field"><label for="payment">Payment choice</label><select id="payment" name="paymentMethod" required><option value="">Select an option</option><option value="pay-on-delivery">Pay on delivery (demo)</option><option value="demo-card">Simulated card payment</option></select></div>
+          <p id="checkout-error" class="error-message" role="alert"></p>
+          <button type="submit" id="checkout-button" class="primary">Place demo order</button>
+        </form>
+      </section>
+    </div>
+    <section id="confirmation" class="cart-panel confirmation" hidden tabindex="-1">
+      <h2>Order placed successfully</h2>
+      <p>Your demo order has been created. No real payment was processed.</p>
+      <dl class="specs"><dt>Order ID</dt><dd id="order-id"></dd><dt>Order total</dt><dd id="order-total"></dd><dt>Books ordered</dt><dd id="order-count"></dd></dl>
+      <a href="/" class="primary">Continue shopping</a>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell">Bookstore · Student project storefront · Demo orders only</div></footer>
+</body>
+</html>
