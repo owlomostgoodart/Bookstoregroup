@@ -1,0 +1,1 @@
+{"name":"bookstore-security","version":"1.0.0","private":true,"description":"TLS 1.3 and input security for the bookstore system","scripts":{"start":"node server.js","test":"node --test"},"engines":{"node":">=20"}}

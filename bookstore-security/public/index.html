@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookstore | Security Testing</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><p class="eyebrow">Bookstore system</p><h1>Security Testing</h1><p>Check the HTTPS connection and how the system handles incoming data.</p></header>
+    <section><h2>Connection</h2><p id="connection" role="status">Checking connection...</p></section>
+    <section><h2>Book search</h2><p>Search the sample inventory using a parameterized query interface.</p>
+      <form id="search-form"><label for="search">Book title</label><div class="controls"><input id="search" required maxlength="100" placeholder="The Hobbit"><button>Search</button></div></form>
+      <div id="search-result" class="result" role="status">No search submitted.</div>
+    </section>
+    <section><h2>Input validation</h2><p>Submit plain text to check how the middleware handles input.</p>
+      <form id="message-form"><label for="message">Message</label><div class="controls"><input id="message" required maxlength="250" placeholder="A normal message"><button>Validate</button></div></form>
+      <div id="message-result" class="result" role="status">No input submitted.</div>
+    </section>
+    <footer>Local demonstration • Sample inventory only</footer>
+  </main>
+</body>
+</html>
