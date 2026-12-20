@@ -1,0 +1,10 @@
+{
+  "name": "task-206-email-notifications",
+  "version": "1.0.0",
+  "description": "Email notification service for customer order confirmations and store management alerts in TASK-206 (EPIC-04)",
+  "type": "module",
+  "main": "emailService.js",
+  "scripts": {
+    "test": "node --test test/emailService.test.js"
+  }
+}
