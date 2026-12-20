@@ -46,3 +46,5 @@ def serve_catalog_ui():
     with open("catalog.html", "r", encoding="utf-8") as f:
         return f.read()
 
+from app.api.customers_payments import router as customers_payments_router
+app.include_router(customers_payments_router)
