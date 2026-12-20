@@ -1,0 +1,10 @@
+{
+  "name": "task-203-stock-sync",
+  "version": "1.0.0",
+  "description": "Automated stock integration function for Delivered purchase orders in TASK-203 (EPIC-03)",
+  "type": "module",
+  "main": "stockIntegration.js",
+  "scripts": {
+    "test": "node --test test/stockIntegration.test.js"
+  }
+}
